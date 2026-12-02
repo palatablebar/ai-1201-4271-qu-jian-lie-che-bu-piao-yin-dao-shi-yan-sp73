@@ -1,8 +1,29 @@
 from collections import Counter, defaultdict
 from heapq import heappop, heappush
+from ..entry_routes.retrieval import ORIGIN_GLOBAL, ORIGIN_STATION
 from .contracts import outlet
 
+
+def apply_station_guard(frame):
+    # Station-scoped meanings are authoritative: while any surviving entrance was recalled
+    # through them, global-only lexical entrances stay withheld to avoid sending travellers
+    # to the wrong counter. When every station recall loses eligibility, global entrances open.
+    station_survivors = [ref for ref in frame.eligible_entries
+                         if frame.lexical_origins.get(ref) == ORIGIN_STATION]
+    if not station_survivors:
+        return
+    withheld = []
+    for ref, origin in list(frame.lexical_origins.items()):
+        if origin == ORIGIN_GLOBAL and ref in frame.eligible_entries:
+            frame.reject(ref, 'station_glossary_preferred')
+            withheld.append(ref)
+    if withheld:
+        frame.fare_trace['station_guard'] = {'withheld': sorted(withheld),
+                                             'station_routes': sorted(station_survivors)}
+
+
 def select_representatives(frame, versions):
+    apply_station_guard(frame)
     proof = outlet(frame, versions)
     cap = Counter()
     results = []

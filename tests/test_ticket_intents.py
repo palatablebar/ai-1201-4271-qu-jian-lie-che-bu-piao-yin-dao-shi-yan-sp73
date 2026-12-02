@@ -48,7 +48,12 @@ class TestBusinessRules(TestCase):
         draft = incoming()
         service.evaluate(draft, [lower, *ROWS])
         self.assertIn(preferred['ref'], draft.fare_trace['glossary_rules'])
-        self.assertNotIn('irrelevant', draft.ticket_terms)
+        self.assertIn(preferred['ref'], draft.fare_trace['scoped_glossary_rules']['station'])
+        self.assertIn('common-rule', draft.fare_trace['scoped_glossary_rules']['global'])
+        # The two glossaries feed independent recall lanes and must not leak into each other.
+        self.assertNotIn('irrelevant', draft.station_terms)
+        self.assertIn('irrelevant', draft.global_terms)
+        self.assertIn('加收窗口', draft.station_terms)
 
     def test_replacement_drops_previous_expansion(self):
         # TRAP-54: a replaced glossary must not leak its old terms into the next index scan.

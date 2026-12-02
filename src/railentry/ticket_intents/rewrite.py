@@ -3,8 +3,14 @@ import re
 
 from ..schema import ContractError, active, number, phrase, terms, validate_request_filters
 
-def resolve_glossary(rows, scope, at):
-    applicable = [row for row in rows if active(row, at) and row.scope in ('global', scope)]
+def resolve_glossary(rows, scope, at, band=None):
+    if band == 'station':
+        wanted = (scope,)
+    elif band == 'global':
+        wanted = ('global',)
+    else:
+        wanted = ('global', scope)
+    applicable = [row for row in rows if active(row, at) and row.scope in wanted]
     applicable.sort(key=lambda row: (-(row.scope == scope), -row.priority, -row.starts, row.ref))
     references = {}
     for row in applicable:
@@ -46,17 +52,27 @@ def bounded_phrase(query, form):
 
 def rewrite(frame, rows):
     normalized = normalize(frame.demand)
-    cleaned = normalized
-    cleaned = strip_facets(frame, cleaned)
-    dictionary = resolve_glossary(rows, frame.demand.scope, frame.demand.at)
-    expansions, triggered, cycles = resolve_terms(cleaned, dictionary, matcher)
-    clue_tokens = (token for form in (cleaned, *expansions) for token in terms(form))
-    frame.ticket_terms = tuple(dict.fromkeys(clue_tokens))[:40]
+    cleaned = strip_facets(frame, normalized)
+    station_dictionary = resolve_glossary(rows, frame.demand.scope, frame.demand.at, 'station')
+    global_dictionary = resolve_glossary(rows, frame.demand.scope, frame.demand.at, 'global')
+    station_expansions, station_rules, station_cycles = resolve_terms(cleaned, station_dictionary, matcher)
+    global_expansions, global_rules, global_cycles = resolve_terms(cleaned, global_dictionary, matcher)
     frame.fare_trace['rewritten'] = cleaned
-    frame.fare_trace['glossary_rules'] = triggered
+    frame.fare_trace['glossary_rules'] = sorted(set(station_rules) | set(global_rules))
+    frame.fare_trace['scoped_glossary_rules'] = {'station': sorted(station_rules), 'global': sorted(global_rules)}
+    cycles = station_cycles | global_cycles
     if cycles:
         frame.fare_exclusions['alias_cycle_stopped'] += len(cycles)
-    annotate(frame, normalized, expansions)
+    station_tokens = clue_tokens(cleaned, station_expansions)
+    global_tokens = clue_tokens(cleaned, global_expansions)
+    frame.station_terms = station_tokens[:40]
+    frame.global_terms = global_tokens[:40]
+    frame.ticket_terms = tuple(dict.fromkeys((*station_tokens, *global_tokens)))[:40]
+    annotate(frame, cleaned, station_expansions, global_expansions)
+
+
+def clue_tokens(query, expansions):
+    return tuple(dict.fromkeys(token for form in (query, *expansions) for token in terms(form)))
 
 
 def normalize(demand):
@@ -67,9 +83,11 @@ def matcher(query, form):
     return bounded_phrase(query, form)
 
 
-def annotate(frame, cleaned, expansions):
-    if triggered := frame.fare_trace.get('glossary_rules'):
-        frame.fare_trace['expansion_count'] = len(expansions)
+def annotate(frame, cleaned, station_expansions, global_expansions):
+    if frame.fare_trace.get('glossary_rules'):
+        frame.fare_trace['expansion_count'] = len(set(station_expansions) | set(global_expansions))
+        frame.fare_trace['scoped_expansion_count'] = {
+            'station': len(station_expansions), 'global': len(global_expansions)}
 
 
 UNIT_TOKENS = {'件': ('件','units'), 'count': ('count','pcs'), 'h': ('h','小时'), 'mm': ('mm','毫米'),

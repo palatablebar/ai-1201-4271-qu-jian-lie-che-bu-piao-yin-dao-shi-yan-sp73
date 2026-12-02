@@ -156,6 +156,9 @@ class TicketReview:
     internal: dict = field(default_factory=dict)
     indexed: set[str] | None = None
     withdrawn: set[str] = field(default_factory=set)
+    station_terms: tuple[str, ...] = ()
+    global_terms: tuple[str, ...] = ()
+    lexical_origins: dict[str, str] = field(default_factory=dict)
     fare_trace: dict = field(default_factory=dict)
     assigned_routes: list[dict] = field(default_factory=list)
 
