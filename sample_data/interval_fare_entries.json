@@ -1,0 +1,450 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "ticket_intents": [
+        {
+          "ref": "desk-phrase",
+          "form": "补票",
+          "expansions": [
+            "加收窗口"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "上车",
+          "expansions": [
+            "fare-extension"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "entry_routes": [
+        {
+          "ref": "replacement-a",
+          "label": "列车员补票服务台",
+          "group": "north",
+          "field": "加收窗口 车载补票。区间 补票 上车。",
+          "keywords": [
+            "加收窗口",
+            "车载补票",
+            "fare-extension"
+          ],
+          "location_code": "g182",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "journey_types": [
+            "seat"
+          ],
+          "arm": "desk",
+          "train_load": 60.0,
+          "channel_steps": 5.0,
+          "platform_reach": 3.0,
+          "valid_segments": 2.0,
+          "fare_delta": 22.0,
+          "seat_slack": 2.0,
+          "booking_age": 30.0,
+          "release_percent": 40.0,
+          "trial_band": 3.0,
+          "eligible_trips": 8.0,
+          "exposure_rate": 65.0,
+          "lock_conflicts": 1.0,
+          "namespace_weight": 5.0,
+          "closed_checkout": 0,
+          "quiet_duration": 12.0,
+          "ping_ms": 120.0,
+          "guaranteed_desks": 2.0,
+          "recent_failures": 1.0,
+          "wait_quantile": 25.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "车载自助补票入口",
+          "group": "south",
+          "field": "车载补票 fare-extension。工作登记更新后生效。",
+          "keywords": [
+            "加收窗口",
+            "车载补票"
+          ],
+          "location_code": "g182",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "journey_types": [
+            "seat"
+          ],
+          "arm": "pilot",
+          "train_load": 52.5,
+          "channel_steps": 4.0,
+          "platform_reach": 4.0,
+          "valid_segments": 3.0,
+          "fare_delta": 19.0,
+          "seat_slack": 3.0,
+          "booking_age": 24.5,
+          "release_percent": 46.75,
+          "trial_band": 2.0,
+          "eligible_trips": 10.0,
+          "exposure_rate": 55.0,
+          "lock_conflicts": 0.0,
+          "namespace_weight": 4.0,
+          "closed_checkout": 0,
+          "quiet_duration": 14.0,
+          "ping_ms": 97.5,
+          "guaranteed_desks": 3.0,
+          "recent_failures": 0.0,
+          "wait_quantile": 20.0
+        },
+        {
+          "ref": "replacement-c",
+          "label": "仅供改签的票务入口",
+          "group": "north",
+          "field": "加收窗口 车载补票。区间 补票 上车。",
+          "keywords": [
+            "加收窗口",
+            "车载补票"
+          ],
+          "location_code": "g182",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "journey_types": [
+            "other"
+          ],
+          "arm": "pilot",
+          "train_load": 67.5,
+          "channel_steps": 6.0,
+          "platform_reach": 2.0,
+          "valid_segments": 1.0,
+          "fare_delta": 25.0,
+          "seat_slack": 1.0,
+          "booking_age": 35.5,
+          "release_percent": 33.25,
+          "trial_band": 4.0,
+          "eligible_trips": 6.0,
+          "exposure_rate": 75.0,
+          "lock_conflicts": 2.0,
+          "namespace_weight": 6.0,
+          "closed_checkout": 0.0,
+          "quiet_duration": 10.0,
+          "ping_ms": 142.5,
+          "guaranteed_desks": 1.0,
+          "recent_failures": 2.0,
+          "wait_quantile": 30.0
+        },
+        {
+          "ref": "replacement-d",
+          "label": "备用支付页",
+          "group": "south",
+          "field": "车载补票 fare-extension。工作登记更新后生效。",
+          "keywords": [
+            "加收窗口",
+            "车载补票"
+          ],
+          "location_code": "g182",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "journey_types": [
+            "seat"
+          ],
+          "arm": "desk",
+          "train_load": 82.5,
+          "channel_steps": 7.0,
+          "platform_reach": 6.0,
+          "valid_segments": 4.0,
+          "fare_delta": 31.0,
+          "seat_slack": 4.0,
+          "booking_age": 46.5,
+          "release_percent": 60.25,
+          "trial_band": 7.0,
+          "eligible_trips": 12.0,
+          "exposure_rate": 95.0,
+          "lock_conflicts": 2.0,
+          "namespace_weight": 10,
+          "closed_checkout": 2.0,
+          "quiet_duration": 18.0,
+          "ping_ms": 187.5,
+          "guaranteed_desks": 4.0,
+          "recent_failures": 2.0,
+          "wait_quantile": 40.0
+        }
+      ],
+      "journey_eligibility": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "seat",
+            "standing"
+          ],
+          "requires": [
+            "seat"
+          ],
+          "unknown": false
+        }
+      ],
+      "rail_experiment": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "experiment": "interval-fare",
+          "salt": "evening",
+          "epoch": "reissue-v2",
+          "traffic": 10000,
+          "variant": "pilot",
+          "control": "desk"
+        }
+      ],
+      "ticket_namespace": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "namespace": "rail-payment",
+          "reserved": [],
+          "flag": "checkout-lock"
+        }
+      ],
+      "entry_reliability": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "minimum": 1,
+          "error_cap": 0.35,
+          "max_elapsed": 1200
+        }
+      ],
+      "ticket_entry": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "区间 补票 上车",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "trip_code": "g182",
+      "journey_type": "seat",
+      "occupied_namespaces": [],
+      "maximum_service_load": 60.0,
+      "min_valid_segments": 2.0,
+      "expected_trial_band": 3.0
+    },
+    "thread": "counter-11"
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "入口参数换版后用真实失败回执触发人工兜底",
+    "operations": {
+      "ticket_intents": [
+        {
+          "ref": "desk-phrase",
+          "form": "补票",
+          "expansions": [
+            "车载补票",
+            "fare-extension"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "entry_routes": [
+        {
+          "ref": "replacement-b",
+          "label": "车载自助补票入口",
+          "group": "south",
+          "field": "车载补票 fare-extension。工作登记更新后生效。",
+          "keywords": [
+            "加收窗口",
+            "车载补票"
+          ],
+          "location_code": "g182",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "journey_types": [
+            "seat"
+          ],
+          "arm": "pilot",
+          "channel_steps": 4.0,
+          "platform_reach": 4.0,
+          "fare_delta": 19.0,
+          "seat_slack": 3.0,
+          "booking_age": 24.5,
+          "trial_band": 2.0,
+          "eligible_trips": 10.0,
+          "exposure_rate": 55.0,
+          "lock_conflicts": 0.0,
+          "namespace_weight": 4.0,
+          "closed_checkout": 0,
+          "quiet_duration": 14.0,
+          "ping_ms": 97.5,
+          "guaranteed_desks": 3.0,
+          "recent_failures": 0.0,
+          "wait_quantile": 20.0,
+          "ticket_route_manifest": {
+            "train_shift": "RLE-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "RLE:train-load": {
+                "unit": "fraction",
+                "quantity": 0.525
+              },
+              "RLE:valid-segments": {
+                "unit": "count",
+                "quantity": 3.0
+              },
+              "RLE:release-percent": {
+                "unit": "fraction",
+                "quantity": 0.4675
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "车载自助补票入口",
+          "group": "south",
+          "field": "车载补票 fare-extension。工作登记更新后生效。",
+          "keywords": [
+            "加收窗口",
+            "车载补票"
+          ],
+          "location_code": "g182",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "journey_types": [
+            "seat"
+          ],
+          "arm": "pilot",
+          "channel_steps": 4.0,
+          "platform_reach": 4.0,
+          "fare_delta": 19.0,
+          "seat_slack": 3.0,
+          "booking_age": 24.5,
+          "trial_band": 2.0,
+          "eligible_trips": 10.0,
+          "exposure_rate": 55.0,
+          "lock_conflicts": 0.0,
+          "namespace_weight": 4.0,
+          "closed_checkout": 0,
+          "quiet_duration": 14.0,
+          "ping_ms": 97.5,
+          "guaranteed_desks": 3.0,
+          "recent_failures": 0.0,
+          "wait_quantile": 20.0,
+          "ticket_route_manifest": {
+            "train_shift": "RLE-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "RLE:train-load": {
+                "unit": "unknown-scale-RLE",
+                "quantity": 1
+              },
+              "RLE:valid-segments": {
+                "unit": "count",
+                "quantity": 3.0
+              },
+              "RLE:release-percent": {
+                "unit": "fraction",
+                "quantity": 0.4675
+              }
+            }
+          }
+        }
+      ],
+      "ticket_entry": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ],
+      "entry_reliability": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "minimum": 1,
+          "error_cap": 0.35,
+          "max_elapsed": 800
+        }
+      ]
+    },
+    "withdrawals": {}
+  },
+  "degraded": {
+    "query": "区间 补票 上车",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "trip_code": "g182",
+      "journey_type": "seat",
+      "occupied_namespaces": [],
+      "maximum_service_load": 60.0,
+      "min_valid_segments": 2.0,
+      "expected_trial_band": 3.0
+    },
+    "thread": "counter-11"
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "区间 补票 上车",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "trip_code": "g182",
+      "journey_type": "seat",
+      "occupied_namespaces": [],
+      "maximum_service_load": 60.0,
+      "min_valid_segments": 2.0,
+      "expected_trial_band": 3.0
+    },
+    "thread": "counter-11"
+  },
+  "feedback": {
+    "actor": "operator",
+    "event": "observed-failure",
+    "success": false,
+    "elapsed_ms": 1400,
+    "at": 20002
+  }
+}

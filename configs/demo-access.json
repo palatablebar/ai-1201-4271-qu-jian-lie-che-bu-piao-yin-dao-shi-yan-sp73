@@ -1,0 +1,22 @@
+{
+  "accounts": [
+    {
+      "actor": "operator",
+      "token_sha256": "f777023bec6bd8567f5a341ec4a52e094068a1607f7ba5550744cd62299e480b",
+      "publisher": true,
+      "replay": true
+    },
+    {
+      "actor": "partner",
+      "token_sha256": "46890379b41ab3d7300a9fff3716b3168c6fa2218020190466e4950a9f782aa8",
+      "publisher": false,
+      "replay": true
+    },
+    {
+      "actor": "observer",
+      "token_sha256": "dbeb0c524ae89309dab745fd68f02deb71be9ac24e3e6dd3555cf397c55ae236",
+      "publisher": false,
+      "replay": false
+    }
+  ]
+}

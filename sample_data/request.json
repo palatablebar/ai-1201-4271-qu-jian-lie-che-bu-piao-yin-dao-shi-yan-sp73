@@ -1,0 +1,16 @@
+{
+  "query": "区间 补票 上车",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "trip_code": "g182",
+    "journey_type": "seat",
+    "occupied_namespaces": [],
+    "maximum_service_load": 60.0,
+    "min_valid_segments": 2.0,
+    "expected_trial_band": 3.0
+  },
+  "thread": "counter-11"
+}
